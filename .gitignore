@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.pyo
+care_worker_exam/history.json
