@@ -1,0 +1,19 @@
+# 環境変数（APIキーを含むため絶対にコミットしない）
+.env
+
+# 投稿済み記事の記録
+posted_articles.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
