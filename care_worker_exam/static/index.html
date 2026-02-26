@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>介護福祉士試験対策</title>
+<style>
+/* ===== リセット・ベース ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  line-height: 1.7;
+  min-height: 100dvh;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ===== レイアウト ===== */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+header {
+  background: linear-gradient(135deg, #2b6cb0, #4299e1);
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(66,153,225,.35);
+}
+header h1 { font-size: 1.5rem; letter-spacing: .05em; }
+header p  { font-size: .85rem; opacity: .85; margin-top: 4px; }
+
+/* ===== カード ===== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+/* ===== ボタン ===== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .2s;
+  text-align: left;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary {
+  background: linear-gradient(135deg, #2b6cb0, #3182ce);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(49,130,206,.3);
+}
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(49,130,206,.4); }
+.btn-secondary {
+  background: #edf2f7;
+  color: #2d3748;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-success {
+  background: linear-gradient(135deg, #276749, #38a169);
+  color: #fff;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #9b2c2c, #e53e3e);
+  color: #fff;
+}
+.btn-icon { font-size: 1.3rem; margin-right: 12px; }
+.btn + .btn { margin-top: 10px; }
+.btn-small {
+  display: inline-block;
+  width: auto;
+  padding: 10px 24px;
+  text-align: center;
+}
+
+/* ===== 選択肢 ===== */
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  font-size: .95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  line-height: 1.6;
+}
+.choice-btn:hover { border-color: #4299e1; background: #ebf8ff; }
+.choice-btn.correct {
+  border-color: #38a169;
+  background: #f0fff4;
+  animation: pop .3s;
+}
+.choice-btn.wrong {
+  border-color: #e53e3e;
+  background: #fff5f5;
+  animation: shake .4s;
+}
+.choice-btn.highlight {
+  border-color: #38a169;
+  background: #f0fff4;
+}
+.choice-btn:disabled { cursor: default; opacity: .85; }
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ===== プログレスバー ===== */
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4299e1, #2b6cb0);
+  border-radius: 4px;
+  transition: width .3s;
+}
+
+/* ===== 結果 ===== */
+.result-score {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2b6cb0;
+  margin: 16px 0;
+}
+.result-score small { font-size: 1.2rem; color: #718096; }
+.result-message {
+  text-align: center;
+  font-size: 1.05rem;
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+/* ===== 解説ボックス ===== */
+.explanation {
+  background: #ebf8ff;
+  border-left: 4px solid #4299e1;
+  border-radius: 0 12px 12px 0;
+  padding: 16px;
+  margin-top: 16px;
+  font-size: .9rem;
+  line-height: 1.8;
+}
+.explanation-label {
+  font-weight: 700;
+  color: #2b6cb0;
+  margin-bottom: 4px;
+}
+
+/* ===== 統計 ===== */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-label { color: #718096; font-size: .9rem; }
+.stat-value { font-weight: 700; font-size: 1.1rem; }
+.stat-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4299e1, #2b6cb0);
+  border-radius: 5px;
+  transition: width .5s;
+}
+
+/* ===== 科目チップ ===== */
+.subject-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.subject-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  font-size: .95rem;
+}
+.subject-chip:hover { border-color: #4299e1; background: #ebf8ff; }
+.subject-chip .count {
+  font-size: .8rem;
+  color: #718096;
+  background: #edf2f7;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+/* ===== 問題数セレクタ ===== */
+.count-selector {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.count-chip {
+  padding: 10px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 600;
+  transition: border-color .15s, background .15s;
+}
+.count-chip:hover, .count-chip.active {
+  border-color: #4299e1;
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+
+/* ===== 間違い一覧 ===== */
+.wrong-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+.wrong-item:last-child { border-bottom: none; }
+.wrong-item .q-text {
+  font-size: .9rem;
+  color: #4a5568;
+  margin-bottom: 4px;
+}
+.wrong-item .wrong-ans { color: #e53e3e; font-size: .85rem; }
+.wrong-item .correct-ans { color: #38a169; font-size: .85rem; }
+
+/* ===== 非表示 ===== */
+.hidden { display: none !important; }
+
+/* ===== フッター ===== */
+.footer {
+  text-align: center;
+  color: #a0aec0;
+  font-size: .8rem;
+  padding: 24px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>介護福祉士試験対策</h1>
+  <p>模擬問題 &amp; 間違えた問題の復習</p>
+</header>
+
+<div class="container" id="app">
+
+  <!-- ===== メインメニュー ===== -->
+  <div id="page-menu">
+    <button class="btn btn-primary" onclick="startSubjectSelect('exam')">
+      <span class="btn-icon">📝</span>模擬試験を受ける
+    </button>
+    <button class="btn btn-success" onclick="startReview()">
+      <span class="btn-icon">🔄</span>間違えた問題の類題で復習
+    </button>
+    <button class="btn btn-secondary" onclick="showStats()">
+      <span class="btn-icon">📊</span>成績を確認する
+    </button>
+    <button class="btn btn-secondary" onclick="confirmReset()">
+      <span class="btn-icon">🗑️</span>間違えた問題の履歴をリセット
+    </button>
+  </div>
+
+  <!-- ===== 科目選択 ===== -->
+  <div id="page-subjects" class="hidden">
+    <div class="card">
+      <h2 style="font-size:1.1rem; margin-bottom:16px;">科目を選んでください</h2>
+      <div class="subject-grid" id="subject-list"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="goMenu()">← メニューに戻る</button>
+  </div>
+
+  <!-- ===== 問題数選択 ===== -->
+  <div id="page-count" class="hidden">
+    <div class="card">
+      <h2 style="font-size:1.1rem; margin-bottom:8px;" id="count-title"></h2>
+      <p style="font-size:.85rem; color:#718096; margin-bottom:12px;" id="count-subtitle"></p>
+      <div class="count-selector" id="count-selector"></div>
+    </div>
+    <button class="btn btn-secondary" style="margin-top:12px;" onclick="showPage('page-subjects')">← 科目選択に戻る</button>
+  </div>
+
+  <!-- ===== クイズ ===== -->
+  <div id="page-quiz" class="hidden">
+    <div class="progress-bar"><div class="progress-bar-fill" id="quiz-progress"></div></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+      <span style="font-size:.85rem; color:#718096;" id="quiz-subject"></span>
+      <span style="font-size:.85rem; color:#718096;" id="quiz-counter"></span>
+    </div>
+    <div class="card">
+      <p style="font-size:1rem; font-weight:600; margin-bottom:20px;" id="quiz-text"></p>
+      <div id="quiz-choices"></div>
+      <div id="quiz-explanation" class="hidden"></div>
+    </div>
+    <button class="btn btn-primary btn-small hidden" id="quiz-next" onclick="nextQuestion()" style="margin-top:12px; margin-left:auto; margin-right:0; display:none;">
+      次の問題へ →
+    </button>
+  </div>
+
+  <!-- ===== 結果 ===== -->
+  <div id="page-result" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="font-size:1.1rem; color:#718096;">試験結果</h2>
+      <div class="result-score" id="result-score"></div>
+      <p class="result-message" id="result-message"></p>
+      <div class="stat-bar" style="max-width:300px; margin:0 auto;">
+        <div class="stat-bar-fill" id="result-bar"></div>
+      </div>
+    </div>
+    <div class="card hidden" id="result-wrong-card">
+      <h3 style="font-size:1rem; margin-bottom:12px; color:#e53e3e;">間違えた問題</h3>
+      <div id="result-wrong-list"></div>
+    </div>
+    <button class="btn btn-success" onclick="startReview()" id="result-review-btn" style="display:none;">
+      🔄 間違えた問題を復習する
+    </button>
+    <button class="btn btn-secondary" onclick="goMenu()">← メニューに戻る</button>
+  </div>
+
+  <!-- ===== 成績 ===== -->
+  <div id="page-stats" class="hidden">
+    <div class="card">
+      <h2 style="font-size:1.1rem; margin-bottom:16px;">全体の成績</h2>
+      <div id="stats-overview"></div>
+    </div>
+    <div class="card" id="stats-subjects-card" class="hidden">
+      <h2 style="font-size:1.1rem; margin-bottom:16px;">科目別の正答率</h2>
+      <div id="stats-subjects"></div>
+    </div>
+    <div class="card hidden" id="stats-recent-card">
+      <h2 style="font-size:1.1rem; margin-bottom:16px;">直近の受験履歴</h2>
+      <div id="stats-recent"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="goMenu()">← メニューに戻る</button>
+  </div>
+
+</div>
+
+<div class="footer">介護福祉士試験対策ツール</div>
+
+<script>
+/* ========================================================
+   State
+   ======================================================== */
+let questionsData = null;
+let historyData = null;
+
+// クイズ状態
+let quizQuestions = [];
+let quizIndex = 0;
+let quizResults = [];
+let quizSubjectName = "";
+let quizMode = "exam"; // "exam" | "review"
+
+/* ========================================================
+   API
+   ======================================================== */
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  return r.json();
+}
+async function postJSON(url, data) {
+  await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}
+async function init() {
+  questionsData = await fetchJSON("/api/questions");
+  historyData = await fetchJSON("/api/history");
+}
+
+/* ========================================================
+   Navigation
+   ======================================================== */
+const pages = ["page-menu","page-subjects","page-count","page-quiz","page-result","page-stats"];
+function showPage(id) {
+  pages.forEach(p => document.getElementById(p).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+function goMenu() { showPage("page-menu"); }
+
+/* ========================================================
+   科目選択
+   ======================================================== */
+function startSubjectSelect(mode) {
+  quizMode = mode;
+  const list = document.getElementById("subject-list");
+  list.innerHTML = "";
+
+  // 全科目
+  const allCount = questionsData.subjects.reduce((s, sub) => s + sub.questions.length, 0);
+  const allEl = createSubjectChip("全科目（ランダム）", allCount + "問", () => selectSubject(-1));
+  list.appendChild(allEl);
+
+  questionsData.subjects.forEach((sub, i) => {
+    const el = createSubjectChip(sub.name, sub.questions.length + "問", () => selectSubject(i));
+    list.appendChild(el);
+  });
+
+  showPage("page-subjects");
+}
+
+function createSubjectChip(name, badge, onClick) {
+  const el = document.createElement("div");
+  el.className = "subject-chip";
+  el.innerHTML = `<span>${name}</span><span class="count">${badge}</span>`;
+  el.addEventListener("click", onClick);
+  return el;
+}
+
+/* ========================================================
+   問題数選択
+   ======================================================== */
+let selectedQuestions = [];
+
+function selectSubject(index) {
+  if (index === -1) {
+    selectedQuestions = [];
+    questionsData.subjects.forEach(s => selectedQuestions.push(...s.questions));
+    quizSubjectName = "全科目";
+  } else {
+    const sub = questionsData.subjects[index];
+    selectedQuestions = [...sub.questions];
+    quizSubjectName = sub.name;
+  }
+
+  const max = selectedQuestions.length;
+  document.getElementById("count-title").textContent = quizSubjectName;
+  document.getElementById("count-subtitle").textContent = `全${max}問から出題数を選んでください`;
+
+  const selector = document.getElementById("count-selector");
+  selector.innerHTML = "";
+
+  const counts = [];
+  if (max >= 5) counts.push(5);
+  if (max >= 10) counts.push(10);
+  if (max >= 20) counts.push(20);
+  counts.push(max);
+  // 重複除去
+  const unique = [...new Set(counts)];
+
+  unique.forEach(n => {
+    const chip = document.createElement("div");
+    chip.className = "count-chip";
+    chip.textContent = n === max ? `全${n}問` : `${n}問`;
+    chip.addEventListener("click", () => startQuiz(n));
+    selector.appendChild(chip);
+  });
+
+  showPage("page-count");
+}
+
+/* ========================================================
+   クイズ実行
+   ======================================================== */
+function startQuiz(count) {
+  // シャッフルして出題数分取り出す
+  const shuffled = [...selectedQuestions].sort(() => Math.random() - 0.5);
+  quizQuestions = shuffled.slice(0, count);
+  quizIndex = 0;
+  quizResults = [];
+  showPage("page-quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizQuestions[quizIndex];
+  const total = quizQuestions.length;
+
+  // プログレス
+  document.getElementById("quiz-progress").style.width = `${((quizIndex) / total) * 100}%`;
+  document.getElementById("quiz-subject").textContent = quizMode === "review" ? "復習モード" : quizSubjectName;
+  document.getElementById("quiz-counter").textContent = `${quizIndex + 1} / ${total}`;
+  document.getElementById("quiz-text").textContent = q.text;
+
+  // 選択肢
+  const choicesEl = document.getElementById("quiz-choices");
+  choicesEl.innerHTML = "";
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = `${i + 1}. ${c}`;
+    btn.addEventListener("click", () => handleAnswer(i));
+    choicesEl.appendChild(btn);
+  });
+
+  // 解説非表示
+  document.getElementById("quiz-explanation").classList.add("hidden");
+  document.getElementById("quiz-next").style.display = "none";
+}
+
+function handleAnswer(userAnswer) {
+  const q = quizQuestions[quizIndex];
+  const correct = userAnswer === q.answer;
+
+  // 全ボタン無効化 & スタイル
+  const buttons = document.querySelectorAll("#quiz-choices .choice-btn");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add("correct");
+    if (i === userAnswer && !correct) btn.classList.add("wrong");
+  });
+
+  quizResults.push({
+    question_id: q.id,
+    correct,
+    user_answer: userAnswer,
+    correct_answer: q.answer,
+  });
+
+  // 解説表示
+  const expEl = document.getElementById("quiz-explanation");
+  expEl.innerHTML = `
+    <div class="explanation">
+      <div class="explanation-label">${correct ? "✓ 正解！" : "✗ 不正解"}</div>
+      <p>${q.explanation}</p>
+    </div>
+  `;
+  expEl.classList.remove("hidden");
+
+  // 次へボタン
+  const nextBtn = document.getElementById("quiz-next");
+  if (quizIndex < quizQuestions.length - 1) {
+    nextBtn.textContent = "次の問題へ →";
+  } else {
+    nextBtn.textContent = "結果を見る →";
+  }
+  nextBtn.style.display = "block";
+}
+
+function nextQuestion() {
+  quizIndex++;
+  if (quizIndex < quizQuestions.length) {
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+/* ========================================================
+   結果・保存
+   ======================================================== */
+async function finishQuiz() {
+  const total = quizResults.length;
+  const correctCount = quizResults.filter(r => r.correct).length;
+  const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  // スコア表示
+  document.getElementById("result-score").innerHTML = `${rate}<small>%</small>`;
+  document.getElementById("result-bar").style.width = `${rate}%`;
+
+  let msg = "";
+  if (rate >= 80) msg = "素晴らしい成績です！この調子で頑張りましょう！";
+  else if (rate >= 60) msg = "合格圏内です。間違えた問題を復習しましょう！";
+  else msg = "もう少し頑張りましょう。類題で復習することをお勧めします！";
+  document.getElementById("result-message").textContent = msg;
+
+  // 間違えた問題一覧
+  const wrongResults = quizResults.filter(r => !r.correct);
+  const wrongCard = document.getElementById("result-wrong-card");
+  const wrongList = document.getElementById("result-wrong-list");
+  wrongList.innerHTML = "";
+
+  if (wrongResults.length > 0) {
+    wrongCard.classList.remove("hidden");
+    document.getElementById("result-review-btn").style.display = "block";
+    wrongResults.forEach(r => {
+      const q = quizQuestions.find(qq => qq.id === r.question_id);
+      const div = document.createElement("div");
+      div.className = "wrong-item";
+      div.innerHTML = `
+        <div class="q-text">${q.text}</div>
+        <div class="wrong-ans">✗ あなたの回答: ${q.choices[r.user_answer]}</div>
+        <div class="correct-ans">✓ 正解: ${q.choices[q.answer]}</div>
+      `;
+      wrongList.appendChild(div);
+    });
+  } else {
+    wrongCard.classList.add("hidden");
+    document.getElementById("result-review-btn").style.display = "none";
+  }
+
+  // 履歴を保存
+  const session = {
+    date: new Date().toLocaleString("ja-JP"),
+    subject: quizMode === "review" ? "復習モード" : quizSubjectName,
+    total,
+    correct: correctCount,
+    results: quizResults,
+  };
+  historyData.sessions.push(session);
+
+  // 間違えた問題を記録
+  wrongResults.forEach(r => {
+    const q = quizQuestions.find(qq => qq.id === r.question_id);
+    if (!historyData.wrong_questions[r.question_id]) {
+      historyData.wrong_questions[r.question_id] = {
+        count: 0,
+        tags: q.tags || [],
+        subject_id: findSubjectId(r.question_id),
+      };
+    }
+    historyData.wrong_questions[r.question_id].count++;
+  });
+
+  // 復習モードで正解した問題はカウント減
+  if (quizMode === "review") {
+    quizResults.filter(r => r.correct).forEach(r => {
+      if (historyData.wrong_questions[r.question_id]) {
+        historyData.wrong_questions[r.question_id].count--;
+        if (historyData.wrong_questions[r.question_id].count <= 0) {
+          delete historyData.wrong_questions[r.question_id];
+        }
+      }
+    });
+  }
+
+  await postJSON("/api/history", historyData);
+  showPage("page-result");
+}
+
+function findSubjectId(questionId) {
+  for (const s of questionsData.subjects) {
+    if (s.questions.some(q => q.id === questionId)) return s.id;
+  }
+  return "";
+}
+
+/* ========================================================
+   復習モード
+   ======================================================== */
+function startReview() {
+  const wrongQs = historyData.wrong_questions || {};
+  const wrongIds = Object.keys(wrongQs);
+
+  if (wrongIds.length === 0) {
+    alert("まだ間違えた問題がありません。\nまずは模擬試験を受けてみましょう！");
+    return;
+  }
+
+  // 間違えた問題のタグ・科目を収集
+  const wrongTags = new Set();
+  const wrongSubjectIds = new Set();
+  Object.values(wrongQs).forEach(info => {
+    (info.tags || []).forEach(t => wrongTags.add(t));
+    if (info.subject_id) wrongSubjectIds.add(info.subject_id);
+  });
+
+  // タグが一致する類題を収集
+  const similar = [];
+  const wrongSet = new Set(wrongIds);
+
+  questionsData.subjects.forEach(sub => {
+    if (!wrongSubjectIds.has(sub.id)) return;
+    sub.questions.forEach(q => {
+      const qt = new Set(q.tags || []);
+      for (const t of qt) {
+        if (wrongTags.has(t)) { similar.push(q); break; }
+      }
+    });
+  });
+
+  if (similar.length === 0) {
+    alert("類題が見つかりませんでした。");
+    return;
+  }
+
+  // 間違えた問題自体を優先
+  const wrongList = similar.filter(q => wrongSet.has(q.id));
+  const otherList = similar.filter(q => !wrongSet.has(q.id));
+  wrongList.sort(() => Math.random() - 0.5);
+  otherList.sort(() => Math.random() - 0.5);
+
+  // 重複除去
+  const seen = new Set();
+  selectedQuestions = [];
+  [...wrongList, ...otherList].forEach(q => {
+    if (!seen.has(q.id)) { seen.add(q.id); selectedQuestions.push(q); }
+  });
+
+  quizSubjectName = "復習モード";
+  quizMode = "review";
+
+  // 問題数選択へ
+  const max = selectedQuestions.length;
+  document.getElementById("count-title").textContent = "復習モード";
+  document.getElementById("count-subtitle").textContent =
+    `間違えた問題の関連問題: 全${max}問（間違い回数が多い分野を優先）`;
+
+  const selector = document.getElementById("count-selector");
+  selector.innerHTML = "";
+  const counts = [...new Set([...(max >= 5 ? [5] : []), ...(max >= 10 ? [10] : []), max])];
+  counts.forEach(n => {
+    const chip = document.createElement("div");
+    chip.className = "count-chip";
+    chip.textContent = n === max ? `全${n}問` : `${n}問`;
+    chip.addEventListener("click", () => startQuiz(n));
+    selector.appendChild(chip);
+  });
+
+  showPage("page-count");
+}
+
+/* ========================================================
+   成績画面
+   ======================================================== */
+function showStats() {
+  const sessions = historyData.sessions || [];
+  const overview = document.getElementById("stats-overview");
+
+  if (sessions.length === 0) {
+    overview.innerHTML = '<p style="color:#718096;">まだ試験を受けていません。</p>';
+    document.getElementById("stats-subjects-card").classList.add("hidden");
+    document.getElementById("stats-recent-card").classList.add("hidden");
+    showPage("page-stats");
+    return;
+  }
+
+  const totalQ = sessions.reduce((s, x) => s + x.total, 0);
+  const totalC = sessions.reduce((s, x) => s + x.correct, 0);
+  const rate = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
+
+  overview.innerHTML = `
+    <div class="stat-row"><span class="stat-label">受験回数</span><span class="stat-value">${sessions.length}回</span></div>
+    <div class="stat-row"><span class="stat-label">総問題数</span><span class="stat-value">${totalQ}問</span></div>
+    <div class="stat-row"><span class="stat-label">総正解数</span><span class="stat-value">${totalC}問</span></div>
+    <div class="stat-row"><span class="stat-label">総正答率</span><span class="stat-value">${rate}%</span></div>
+  `;
+
+  // 科目別
+  const subjectStats = {};
+  sessions.forEach(s => {
+    if (!subjectStats[s.subject]) subjectStats[s.subject] = { total: 0, correct: 0 };
+    subjectStats[s.subject].total += s.total;
+    subjectStats[s.subject].correct += s.correct;
+  });
+
+  const subsEl = document.getElementById("stats-subjects");
+  subsEl.innerHTML = "";
+  document.getElementById("stats-subjects-card").classList.remove("hidden");
+
+  Object.entries(subjectStats).forEach(([name, st]) => {
+    const r = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+    const div = document.createElement("div");
+    div.style.marginBottom = "14px";
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; font-size:.9rem;">
+        <span>${name}</span><span style="font-weight:700;">${r}% (${st.correct}/${st.total})</span>
+      </div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${r}%"></div></div>
+    `;
+    subsEl.appendChild(div);
+  });
+
+  // 直近
+  const recentCard = document.getElementById("stats-recent-card");
+  const recentEl = document.getElementById("stats-recent");
+  recentEl.innerHTML = "";
+  recentCard.classList.remove("hidden");
+
+  sessions.slice(-5).reverse().forEach(s => {
+    const r = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+    const div = document.createElement("div");
+    div.className = "stat-row";
+    div.innerHTML = `
+      <div>
+        <div style="font-size:.85rem; color:#718096;">${s.date}</div>
+        <div style="font-size:.9rem;">${s.subject}</div>
+      </div>
+      <span class="stat-value">${s.correct}/${s.total} (${r}%)</span>
+    `;
+    recentEl.appendChild(div);
+  });
+
+  showPage("page-stats");
+}
+
+/* ========================================================
+   リセット
+   ======================================================== */
+async function confirmReset() {
+  const wrongCount = Object.keys(historyData.wrong_questions || {}).length;
+  if (wrongCount === 0) {
+    alert("リセットする履歴がありません。");
+    return;
+  }
+  if (!confirm(`間違えた問題の記録（${wrongCount}件）をリセットしますか？\n（成績履歴は保持されます）`)) return;
+  historyData.wrong_questions = {};
+  await postJSON("/api/history", historyData);
+  alert("リセットしました。");
+}
+
+/* ========================================================
+   起動
+   ======================================================== */
+init();
+</script>
+
+</body>
+</html>
